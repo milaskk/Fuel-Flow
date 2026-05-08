@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand: #10b981; /* Emerald 500 */
+  --color-brand-light: #34d399;
+  --color-brand-dark: #059669;
+
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-main: var(--border-main);
+}
+
+@layer base {
+  :root {
+    --bg-base: #fafafa;
+    --bg-surface: #ffffff;
+    --text-main: #09090b;
+    --text-muted: #71717a;
+    --border-main: #e4e4e7;
+  }
+
+  .dark {
+    --bg-base: #030303;
+    --bg-surface: #09090b;
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --border-main: #27272a;
+  }
+
+  body {
+    @apply bg-bg-base text-text-main font-sans antialiased transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-bg-surface/70 backdrop-blur-xl border border-border-main shadow-2xl;
+  }
+
+  .data-card {
+    @apply bg-bg-surface/50 backdrop-blur-xl border border-border-main shadow-xl p-6 rounded-2xl hover:border-brand/30 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-brand text-zinc-950 font-semibold rounded-lg hover:bg-brand-light transition-all active:scale-95 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-medium rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all active:scale-95 border border-zinc-200 dark:border-zinc-700 disabled:opacity-50;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-300 dark:bg-zinc-800 rounded-full hover:bg-zinc-400 dark:hover:bg-zinc-700;
+}
